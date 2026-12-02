@@ -14,8 +14,8 @@ body:
     id: repo
     attributes:
       label: Repositório alvo
-      description: Em qual repo deste workspace a feature se encaixa?
-      placeholder: "ex.: trustyu-jarvis-site"
+      description: Em qual repositório a feature se encaixa?
+      placeholder: "ex.: nome-do-repositorio"
     validations:
       required: true
 
