@@ -30,9 +30,8 @@
 ---
 
 <!--
-Rodapé de origem — OBRIGATÓRIO em PR aberto por agente codificador (protocolo D3).
-Um gate bloqueante verifica a presença dele nos repositórios da frota.
-PR aberto por humano diretamente não precisa de rodapé: apague este bloco.
+Rodapé de origem: PR aberto por agente de IA declara a ferramenta, como nos exemplos abaixo.
+PR aberto diretamente por uma pessoa não precisa de rodapé: apague este bloco.
 
 🤖 Generated with Claude
 🤖 Generated with Codex
