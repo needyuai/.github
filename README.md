@@ -26,4 +26,4 @@ A pasta `profile/` é tratada de forma especial: o `profile/README.md` vira a **
 
 - Comercial / parcerias: [`contact@trustyu.ai`](mailto:contact@trustyu.ai)
 - Segurança: [`security@trustyu.ai`](mailto:security@trustyu.ai)
-- Founder: [Fernando Parreiras](https://fernandoparreiras.com.br) · [`contact@trustyu.ai`](mailto:contact@trustyu.ai)
+- Founder: [Fernando Parreiras](https://fernandoparreiras.com.br)

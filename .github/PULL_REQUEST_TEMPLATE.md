@@ -30,7 +30,7 @@
 ---
 
 <!--
-Rodapé de origem: PR aberto por agente de IA declara a ferramenta, como nos exemplos abaixo.
+Rodapé de origem: PR aberto por agente de IA deve declarar a ferramenta, como nos exemplos abaixo.
 PR aberto diretamente por uma pessoa não precisa de rodapé: apague este bloco.
 
 🤖 Generated with Claude

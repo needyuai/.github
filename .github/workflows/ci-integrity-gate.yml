@@ -1,4 +1,4 @@
-# Cópia inline da action composta (fonte no repositório de infraestrutura); mantenha o nome do job.
+# Verifica a aprovação humana em mudanças sob .github/. Não renomeie o job.
 
 name: CI integrity gate
 

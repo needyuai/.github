@@ -1,10 +1,10 @@
 # Contribuindo
 
-Obrigado pelo interesse em contribuir com os projetos do ecossistema **Tech Human · Trustyu.ai · NeedyU.ai**.
+Obrigado pelo interesse em contribuir com os projetos do ecossistema **Tech Human · Trustyu.ai · NEEDYU.ai**.
 
 ## Repositórios
 
-Os repositórios da organização são **privados**: guardam ativos próprios, integrações e contexto de clientes. Quem tem acesso a um deles segue o guia de contribuição do próprio repositório, quando existir, e este fluxo como padrão.
+Os repositórios da organização são **privados**, com exceção deste repositório de configuração (`needyuai/.github`), que é público e define os padrões de comunidade herdados pelos demais. Quem tem acesso a um repositório privado segue o guia de contribuição dele, quando existir, e este fluxo como padrão.
 
 ## Antes de contribuir
 
@@ -29,7 +29,7 @@ Os repositórios da organização são **privados**: guardam ativos próprios, i
 
 ## Revisão
 
-PRs passam por revisão de um mantenedor. Pode haver pedidos de ajuste — encare como conversa, não como rejeição.
+PRs podem receber revisão de um mantenedor. Pode haver pedidos de ajuste — encare como conversa, não como rejeição.
 
 ## Licenciamento
 
