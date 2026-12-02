@@ -1,45 +1,4 @@
-# Gate de integridade do controle — implementação INLINE, e isto é deliberado.
-#
-# POR QUE INLINE AQUI, SE A FROTA USA A COMPOSITE: este repositório é PÚBLICO, e
-# repositório público NÃO resolve action hospedada em repositório privado. O
-# `trustyu-infra` é privado; o "accessible from organization" dele alcança repositórios
-# privados e internos da org, não públicos. Não há SHA, allow-list nem permissão que
-# conserte — é a fronteira de visibilidade.
-#
-# O QUE ISSO CAUSOU (medido em 2026-09-02): a migração para a composite (#4) deixou este
-# gate com 4 execuções e ZERO sucessos, falhando em `Set up job` com
-# `Unable to resolve action needyuai/trustyu-infra, not found`. Como
-# `Revisão humana em CI e governança` era required check no ruleset `main-protect`, o
-# efeito é que TODO PR para a `main` deste repositório ficava permanentemente bloqueado:
-# o check exigido não conseguia sequer reportar.
-#
-# Isso mudou com a ADR-0091 (2026-09-13), que restringiu o check aos repositórios-fundação.
-# Aqui ele roda e reporta, mas não é required: um PR reprovado fica UNSTABLE, não BLOCKED
-# (medido em 2026-11-05: `main-protect` sem required checks e com 0 aprovações).
-#
-# E o auditor não via, porque `ci-integrity-gate.yml` está em
-# `workflow_liveness.global_paths` — isenção criada para o gate que reprova DE PROPÓSITO
-# quando falta aprovação humana, e que por tabela escondia o gate que não consegue rodar.
-#
-# O `trustyu-jarvis-site`, que em 2026-09-02 era o outro repositório público da org,
-# nunca migrou e por isso nunca quebrou (7 sucessos em 15 execuções). Este arquivo faz
-# o mesmo, com o script ATUAL da composite — inclusive a reexecução de vereditos
-# obsoletos, que a versão do jarvis-site não tem. Em 2026-10-30 o jarvis-site já era
-# privado: este é hoje o único repositório público da org.
-#
-# AO EDITAR: a fonte de verdade continua sendo a composite
-# `needyuai/trustyu-infra/.github/actions/ci-integrity-gate`. Mudança de regra vai LÁ
-# primeiro; esta cópia é derivada e precisa ser ressincronizada à mão. É dívida
-# consciente — o preço de um repositório público consumir governança privada — e está
-# registrada em trustyu-docs#661.
-#
-# O NOME DO JOB É CONTRATO. Nos repositórios-fundação ele vira o nome do status check
-# exigido pelo ruleset (`Revisão humana em CI e governança`), e renomear quebra o
-# `required_status_checks` — o PR passa a ficar BLOCKED com tudo verde, padrão `gate-morto`
-# que o auditor detecta. Aqui o check não é required, mas o nome segue igual: é por ele
-# que o auditor reconhece merge com o check reprovado (`gate-bypass`).
-#
-# Ref: ADR-0067 · ADR-0081 (I4) · trustyu-docs#657 · trustyu-docs#661
+# Cópia inline da action composta (fonte no repositório de infraestrutura); mantenha o nome do job.
 
 name: CI integrity gate
 
@@ -120,32 +79,9 @@ jobs:
 
             core.info(`Aprovado por: ${aprovadores.join(', ')}`);
 
-            // ─── Reexecução dos vereditos obsoletos ───────────────────────────────
-            //
-            // O PROBLEMA (medido em trustyu-ai-env#191, 2026-09-02): todo PR que toca
-            // caminho protegido nasce com este gate REPROVANDO — corretamente, porque
-            // ainda não há aprovação. Quando a aprovação chega, o evento
-            // `pull_request_review` cria um run NOVO, com um check-run NOVO. O antigo
-            // continua na mesma SHA, com o mesmo nome e a conclusão `failure`:
-            //
-            //   id=100224156004  failure  (run do `pull_request`, antes da aprovação)
-            //   id=100220740653  success  (run do `pull_request_review`, depois)
-            //
-            // A proteção de branch NÃO toma só o mais recente — viu os dois e bloqueou.
-            // Num repo com `enforce_admins: true` isso é deadlock: não há bypass, e o
-            // veredito obsoleto nunca é substituído sozinho.
-            //
-            // POR QUE REEXECUTAR RESOLVE: rerodar ATUALIZA o check-run existente no lugar
-            // (o `started_at` do id antigo muda), enquanto um run novo cria outro.
-            // Verificado à mão duas vezes antes de virar código.
-            //
-            // POR QUE NÃO `checks: write` + PATCH: um token só edita check-run que ele
-            // mesmo criou. Reexecutar delega ao GitHub, que REAVALIA de verdade em vez de
-            // sobrescrever um veredito — se o estado tiver mudado, o resultado reflete.
-            //
-            // BEST-EFFORT POR DESENHO: sem `actions: write` a chamada devolve 403, e o
-            // gate NÃO reprova por isso. Ele já decidiu; falhar aqui transformaria uma
-            // otimização em novo bloqueio, que é o oposto do que esta seção resolve.
+            // Reexecuta vereditos anteriores desta SHA que falharam ou foram cancelados,
+            // para que o check reflita a aprovação atual. Best-effort: sem `actions: write`,
+            // só registra aviso e não reprova.
             try {
               const atual = await github.rest.actions.getWorkflowRun({
                 owner: context.repo.owner, repo: context.repo.repo, run_id: context.runId,
@@ -154,17 +90,7 @@ jobs:
                 owner: context.repo.owner, repo: context.repo.repo,
                 workflow_id: atual.data.workflow_id, head_sha: pr.head.sha, per_page: 100,
               });
-              // `cancelled` bloqueia exatamente como `failure`, e é AUTOINFLIGIDO: o
-              // `cancel-in-progress` da concurrency existe para poupar runner e, num job de
-              // ~5s, poupa quase nada — o GitHub fatura 1 minuto mínimo de qualquer forma.
-              // Em troca, fabrica vereditos cancelados que travam o PR. Visto em
-              // trustyu-ai-env#193: dois runs sobrepostos, um cancelou o outro, e o cancelado
-              // ficou bloqueando com todo o resto verde.
-              //
-              // A correção tem duas metades, e esta é a segunda: os chamadores deixam de usar
-              // `cancel-in-progress` (param de CRIAR cancelados) e aqui reexecutamos os que já
-              // existem. Sem a primeira metade, reexecutar um cancelado enquanto o run atual
-              // ainda roda faria o reexecutado CANCELAR o atual — pingue-pongue no mesmo grupo.
+              // Run cancelado também deixa veredito obsoleto e é reexecutado igual.
               const obsoletos = runs.filter(r =>
                 r.id !== context.runId && (r.conclusion === 'failure' || r.conclusion === 'cancelled'));
               if (obsoletos.length === 0) {
