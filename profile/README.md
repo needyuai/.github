@@ -39,7 +39,7 @@ B2B define quem contrata a Trustyu; as soluções criadas podem servir operaçõ
 |---|---|---|---|
 | **Trustyu Lens** | Descobrir o problema que vale resolver e escolher o próximo teste | Decisão de solução com evidências, hipóteses e plano de validação | [Entenda o problema →](https://www.trustyu.ai/lens) |
 | **Trustyu Score** | Avaliar legados e sistemas construídos com IA | Diagnóstico técnico, com leitura de produto e negócio no nível Completo, riscos e caminhos de evolução | [Avalie seu sistema →](https://www.trustyu.ai/score) |
-| **Trustyu Forge** | Conduzir engenharia com IA sob controles e evidência | Framework e harness: contexto, arquitetura, controles, revisão e rastreabilidade | [Conheça o framework →](https://forge.trustyu.ai) |
+| **Trustyu Forge** | Conduzir engenharia com IA sob controles e evidência | Framework e harness: contexto, arquitetura, controles, revisão e rastreabilidade, aplicados por especialistas humanos. Na oferta Adoção Forge, a entrega da Forge no Git do time do cliente está em preparação | [Conheça o framework →](https://forge.trustyu.ai) |
 | **Trustyu AI Works** | Compor, reutilizar, modernizar e executar soluções | Plataforma de execução e reuso, dentro das capacidades já qualificadas | [Converse sobre sua solução →](https://www.trustyu.ai/get-started) |
 
 Lens e Score têm valor isolado. Uma boa decisão pode recomendar ajustar um processo, integrar ou comprar uma ferramenta, construir, modernizar aos poucos ou não construir. Cada capacidade segue o seu próprio contrato e estágio.
@@ -54,7 +54,7 @@ Estágio aqui é evidência delimitada. Ele não decorre de estratégia aprovada
 |---|---|---|
 | **Lens** | Descoberta profissional assistida por IA | Avaliação autônoma de mercado; validação externa e execução têm aceite próprio |
 | **Score** | Serviço profissional assistido, com revisão humana | Portal ou avaliação autônoma disponíveis; runtime e portal seguem gates próprios |
-| **Forge** | FORGE 3.3 Alpha; adoção externa sob qualificação | Equivalência entre documentação e operação; versão, canal e adoção são estados distintos |
+| **Forge** | FORGE 3.3 Alpha; próxima evolução em preparação; adoção externa exige qualificação | Disponibilidade geral ou para qualquer cliente, uso self-service, operação em clientes ou equivalência entre documentação e operação; versão, canal, adoção e operação são estados distintos |
 | **AI Works** | Em desenvolvimento, com capacidades qualificadas por recurso e jornada | Disponibilidade geral, compra self-service ou clientes externos em operação |
 | **NEEDYU V2** | Desenvolvimento pré-lançamento | Lançamento concluído ou disponibilidade geral |
 | **CRM de Imigração** | Solução vertical entregue sob contrato | Produto de prateleira; uso e operação seguem o contrato de cada entrega |
@@ -86,7 +86,7 @@ Reaproveitamento, automação e engenharia com IA buscam reduzir o custo total d
 
 ## Neste GitHub
 
-Os repositórios da organização são privados: guardam ativos próprios, integrações e contexto de clientes. O que é público está neste [repositório da organização](https://github.com/needyuai/.github), que define os padrões de comunidade herdados por todos os outros. A forma como trabalhamos a engenharia está publicada no [site do Forge](https://forge.trustyu.ai).
+Os repositórios da organização são privados: guardam ativos próprios, integrações e contexto de clientes. O que é público está neste [repositório da organização](https://github.com/needyuai/.github), que define os padrões de comunidade herdados por todos os outros. O framework de engenharia está descrito no [site do Forge](https://forge.trustyu.ai), com os registros de qualificação e os limites de cada um.
 
 Antes de contribuir, leia o [guia de contribuição](https://github.com/needyuai/.github/blob/main/CONTRIBUTING.md) e o [Código de Conduta](https://github.com/needyuai/.github/blob/main/CODE_OF_CONDUCT.md). Vulnerabilidades seguem a [Política de Segurança](https://github.com/needyuai/.github/security/policy), nunca issues públicas.
 
@@ -102,4 +102,4 @@ Contato: [contact@trustyu.ai](mailto:contact@trustyu.ai) · Segurança: [securit
 
 </div>
 
-<!-- Alinhamento institucional: 2026-10-30, a partir do catálogo de produtos e do registro de claims 2026-10.2 e da decisão de marca YES b2b de 2026-10-19. Estágios seguem a qualificação de cada produto; revisar quando estágio, oferta ou canal mudar. -->
+<!-- Revisado em 2026-12-02. Revisar quando estágio, oferta ou canal mudar. -->
